@@ -226,3 +226,4 @@ For more information, refer to the [Code quality page][].
 [Leaflet]: https://leafletjs.com/
 [DefinitelyTyped]: https://definitelytyped.org/
 [Angular CLI]: https://cli.angular.io/
+# despacho-control-frontend
