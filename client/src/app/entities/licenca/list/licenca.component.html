@@ -1,0 +1,230 @@
+<div>
+  <h2 id="page-heading" data-cy="LicencaHeading">
+    <span jhiTranslate="despachoControlApp.licenca.home.title">Licencas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="despachoControlApp.licenca.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-licenca"
+        [routerLink]="['/licenca/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="despachoControlApp.licenca.home.createLabel">Criar novo Licenca</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (licencas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="despachoControlApp.licenca.home.notFound">Nenhum Licenca encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="orgao">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.orgao">Orgao</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="servico">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.servico">Servico</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="operacao">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.operacao">Operacao</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motivosAlteracao">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.motivosAlteracao">Motivos Alteracao</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroLicenca">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.numeroLicenca">Numero Licenca</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroProtocolo">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.numeroProtocolo">Numero Protocolo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dataEmissao">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.dataEmissao">Data Emissao</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dataVencimento">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.dataVencimento">Data Vencimento</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dataLimiteRetorno">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.dataLimiteRetorno">Data Limite Retorno</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valorTaxa">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.valorTaxa">Valor Taxa</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="apostilamento">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.apostilamento">Apostilamento</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="informacoesUteis">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.informacoesUteis">Informacoes Uteis</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observacoes">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.observacoes">Observacoes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="empresa.id">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.licenca.empresa">Empresa</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (licenca of licencas(); track trackId(licenca)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/licenca', licenca.id, 'view']">{{ licenca.id }}</a>
+              </td>
+              <td [jhiTranslate]="'despachoControlApp.OrgaoEmissor.' + (licenca.orgao ?? 'null')">
+                {{ { null: '', IBAMA: 'IBAMA', EXERCITO: 'EXERCITO', PC: 'PC', PF: 'PF' }[licenca.orgao ?? 'null'] }}
+              </td>
+              <td>{{ licenca.servico }}</td>
+              <td [jhiTranslate]="'despachoControlApp.TipoOperacao.' + (licenca.operacao ?? 'null')">
+                {{ { null: '', RENOVACAO: 'RENOVACAO', ALTERACAO: 'ALTERACAO', CONCESSAO: 'CONCESSAO' }[licenca.operacao ?? 'null'] }}
+              </td>
+              <td>{{ licenca.motivosAlteracao }}</td>
+              <td>{{ licenca.numeroLicenca }}</td>
+              <td>{{ licenca.numeroProtocolo }}</td>
+              <td [jhiTranslate]="'despachoControlApp.StatusLicenca.' + (licenca.status ?? 'null')">
+                {{
+                  { null: '', VIGENTE: 'VIGENTE', VENCIDA: 'VENCIDA', EM_RENOVACAO: 'EM_RENOVACAO', CANCELADA: 'CANCELADA' }[
+                    licenca.status ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ licenca.dataEmissao | formatMediumDate }}</td>
+              <td>{{ licenca.dataVencimento | formatMediumDate }}</td>
+              <td>{{ licenca.dataLimiteRetorno | formatMediumDate }}</td>
+              <td>{{ licenca.valorTaxa }}</td>
+              <td>{{ licenca.apostilamento }}</td>
+              <td>{{ licenca.informacoesUteis }}</td>
+              <td>{{ licenca.observacoes }}</td>
+              <td>
+                @if (licenca.empresa) {
+                  <div>
+                    <a [routerLink]="['/empresa', licenca.empresa.id, 'view']">{{ licenca.empresa.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/licenca', licenca.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a [routerLink]="['/licenca', licenca.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(licenca)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (licencas().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,123 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-diretor-heading" data-cy="DiretorCreateUpdateHeading" jhiTranslate="despachoControlApp.diretor.home.createOrEditLabel">
+        Criar ou editar Diretor
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="despachoControlApp.diretor.id">Id</label>
+            <input type="text" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let nomeCompletoRef = editForm.get('nomeCompleto')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nomeCompleto" jhiTranslate="despachoControlApp.diretor.nomeCompleto">Nome Completo</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nomeCompleto"
+            id="field_nomeCompleto"
+            data-cy="nomeCompleto"
+            formControlName="nomeCompleto"
+          />
+          @if (nomeCompletoRef.invalid && (nomeCompletoRef.dirty || nomeCompletoRef.touched)) {
+            <div>
+              @if (editForm.get('nomeCompleto')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let cpfRef = editForm.get('cpf')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_cpf" jhiTranslate="despachoControlApp.diretor.cpf">Cpf</label>
+          <input type="text" class="form-control" name="cpf" id="field_cpf" data-cy="cpf" formControlName="cpf" />
+          @if (cpfRef.invalid && (cpfRef.dirty || cpfRef.touched)) {
+            <div>
+              @if (editForm.get('cpf')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let rgRef = editForm.get('rg')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_rg" jhiTranslate="despachoControlApp.diretor.rg">Rg</label>
+          <input type="text" class="form-control" name="rg" id="field_rg" data-cy="rg" formControlName="rg" />
+          @if (rgRef.invalid && (rgRef.dirty || rgRef.touched)) {
+            <div>
+              @if (editForm.get('rg')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cargo" jhiTranslate="despachoControlApp.diretor.cargo">Cargo</label>
+          <input type="text" class="form-control" name="cargo" id="field_cargo" data-cy="cargo" formControlName="cargo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_profissao" jhiTranslate="despachoControlApp.diretor.profissao">Profissao</label>
+          <input type="text" class="form-control" name="profissao" id="field_profissao" data-cy="profissao" formControlName="profissao" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_isAssinantePrincipal" jhiTranslate="despachoControlApp.diretor.isAssinantePrincipal"
+            >Is Assinante Principal</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="isAssinantePrincipal"
+            id="field_isAssinantePrincipal"
+            data-cy="isAssinantePrincipal"
+            formControlName="isAssinantePrincipal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_empresa" jhiTranslate="despachoControlApp.diretor.empresa">Empresa</label>
+          <select
+            class="form-control"
+            id="field_empresa"
+            data-cy="empresa"
+            name="empresa"
+            formControlName="empresa"
+            [compareWith]="compareEmpresa"
+          >
+            <option [ngValue]="null"></option>
+            @for (empresaOption of empresasSharedCollection; track $index) {
+              <option [ngValue]="empresaOption">{{ empresaOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (empresa(); as empresaRef) {
+      <div>
+        <h2 data-cy="empresaDetailsHeading"><span jhiTranslate="despachoControlApp.empresa.detail.title">Empresa</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.empresa.id">Id</span></dt>
+          <dd>
+            <span>{{ empresaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.razaoSocial">Razao Social</span></dt>
+          <dd>
+            <span>{{ empresaRef.razaoSocial }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.nomeFantasia">Nome Fantasia</span></dt>
+          <dd>
+            <span>{{ empresaRef.nomeFantasia }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.cnpj">Cnpj</span></dt>
+          <dd>
+            <span>{{ empresaRef.cnpj }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.ie">Ie</span></dt>
+          <dd>
+            <span>{{ empresaRef.ie }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.im">Im</span></dt>
+          <dd>
+            <span>{{ empresaRef.im }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.cnae">Cnae</span></dt>
+          <dd>
+            @for (cnae of empresaRef.cnaes; track $index) {
+              <span>{{ cnae.codigoCnae }}{{ !$last ? ', ' : '' }}</span>
+            }
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.porte">Porte</span></dt>
+          <dd>
+            <span>{{ empresaRef.porte }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.categoria">Categoria</span></dt>
+          <dd>
+            <span>{{ empresaRef.categoria }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.StatusEmpresa.' + (empresaRef.status ?? 'null')">{{
+              { null: '', ATIVO: 'ATIVO', INATIVO: 'INATIVO' }[empresaRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresa.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ empresaRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/empresa', empresaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

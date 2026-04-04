@@ -1,0 +1,76 @@
+<div>
+  <h2 id="page-heading" data-cy="PastaHeading">
+    <span jhiTranslate="global.menu.entities.pasta">Pastas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="despachoControlApp.pasta.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pasta"
+        [routerLink]="['/pasta/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="despachoControlApp.pasta.home.createLabel">Criar nova Pasta</span>
+      </button>
+    </div>
+  </h2>
+
+  @if (pastas?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="despachoControlApp.pasta.home.notFound">Nenhuma Pasta encontrada</span>
+    </div>
+  } @else if (pastas) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numero">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.pasta.numero">Nº da Pasta</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pasta of pastas; track trackId) {
+            <tr data-cy="entityTable">
+              <td>{{ pasta.id }}</td>
+              <td>{{ pasta.numero }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/pasta', pasta.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </button>
+
+                  <button type="submit" (click)="delete(pasta)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

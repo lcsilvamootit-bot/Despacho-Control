@@ -1,0 +1,11 @@
+{
+  "despachoControlApp": {
+    "OrgaoEmissor": {
+      "null": "",
+      "IBAMA": "IBAMA",
+      "EXERCITO": "EXERCITO",
+      "PC": "PC",
+      "PF": "PF"
+    }
+  }
+}

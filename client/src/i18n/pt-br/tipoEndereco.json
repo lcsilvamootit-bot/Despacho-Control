@@ -1,0 +1,11 @@
+{
+  "despachoControlApp": {
+    "TipoEndereco": {
+      "null": "",
+      "MATRIZ": "MATRIZ",
+      "FABRICA": "FABRICA",
+      "ESCRITORIO": "ESCRITORIO",
+      "COBRANCA": "COBRANCA"
+    }
+  }
+}

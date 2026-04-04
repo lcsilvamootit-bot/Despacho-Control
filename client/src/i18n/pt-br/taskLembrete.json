@@ -1,0 +1,28 @@
+{
+  "despachoControlApp": {
+    "taskLembrete": {
+      "home": {
+        "title": "Task Lembretes",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Task Lembrete",
+        "createOrEditLabel": "Criar ou editar Task Lembrete",
+        "notFound": "Nenhum Task Lembrete encontrado"
+      },
+      "created": "Um novo Task Lembrete foi criado com o identificador {{ param }}",
+      "updated": "Um Task Lembrete foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Task Lembrete foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Task Lembrete {{ id }}?"
+      },
+      "detail": {
+        "title": "Task Lembrete"
+      },
+      "id": "Id",
+      "titulo": "Titulo",
+      "descricao": "Descricao",
+      "dueDate": "Due Date",
+      "status": "Status",
+      "assignedTo": "Assigned To"
+    }
+  }
+}

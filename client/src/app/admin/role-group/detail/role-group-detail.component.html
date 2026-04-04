@@ -1,0 +1,123 @@
+<div class="d-flex justify-content-center">
+  <div class="col-10">
+    @if (roleGroup(); as roleGroupRef) {
+      <div>
+        <h2 data-cy="roleGroupDetailsHeading">
+          <fa-icon icon="users" class="me-2 text-primary"></fa-icon>
+          <span jhiTranslate="despachoControlApp.roleGroup.detail.title">Detalhes do Grupo</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+        <jhi-alert />
+
+        <div class="card p-4 shadow-sm mb-4">
+          <div class="row mt-2">
+            <div class="col-md-2 mb-3">
+              <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleGroup.id">Código</label>
+              <input type="text" class="form-control bg-light" [value]="roleGroupRef.id" readonly />
+            </div>
+
+            <div class="col-md-5 mb-3">
+              <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleGroup.name">Nome</label>
+              <input type="text" class="form-control bg-light" [value]="roleGroupRef.name" readonly />
+            </div>
+
+            <div class="col-md-5 mb-3">
+              <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleGroup.hasFullAccess">Acesso Total</label>
+              <div class="form-control bg-light">
+                @if (roleGroupRef.hasFullAccess) {
+                  <span class="badge bg-success">Sim (Admin Master)</span>
+                } @else {
+                  <span class="badge bg-secondary">Não</span>
+                }
+              </div>
+            </div>
+
+            <div class="col-12 mb-3">
+              <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleGroup.description">Descrição</label>
+              <textarea class="form-control bg-light" [value]="roleGroupRef.description ?? ''" readonly rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matriz de Permissões somente leitura -->
+        @if (!roleGroupRef.hasFullAccess) {
+          <div class="mt-2 mb-4">
+            <h3 class="mb-3 fs-5 fw-bold text-muted">
+              <fa-icon icon="shield-alt" class="me-2"></fa-icon>
+              Matriz de Permissões
+            </h3>
+
+            <div ngbAccordion>
+              @for (menu of groupedRoleItems; track menu.name) {
+                <div ngbAccordionItem [collapsed]="false">
+                  <h2 ngbAccordionHeader>
+                    <button ngbAccordionButton type="button" class="fw-bold bg-light d-flex align-items-center gap-3">
+                      <fa-icon icon="folder" class="me-1 text-primary"></fa-icon>
+                      {{ menu.name }}
+                    </button>
+                  </h2>
+                  <div ngbAccordionCollapse>
+                    <div ngbAccordionBody>
+                      <ng-template>
+                        <div class="table-responsive">
+                          <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                              <tr>
+                                <th class="w-50">Tela / Recurso</th>
+                                @for (action of availableActions; track action) {
+                                  <th class="text-center">{{ action }}</th>
+                                }
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @for (tela of menu.telas; track tela.name) {
+                                <tr>
+                                  <td class="fw-medium text-secondary">{{ tela.name }}</td>
+                                  @for (action of availableActions; track action) {
+                                    <td class="text-center">
+                                      @if (tela.roles[action]; as role) {
+                                        @if (isRoleSelected(role)) {
+                                          <span class="badge bg-success rounded-pill px-2"><fa-icon icon="check"></fa-icon></span>
+                                        } @else {
+                                          <span class="text-muted opacity-50"><fa-icon icon="times"></fa-icon></span>
+                                        }
+                                      } @else {
+                                        <span class="text-muted small">—</span>
+                                      }
+                                    </td>
+                                  }
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                        </div>
+                      </ng-template>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="alert alert-success shadow-sm mt-2 mb-4">
+            <fa-icon icon="check-circle" class="me-2"></fa-icon>
+            <strong>Acesso Total:</strong> Este grupo possui permissão irrestrita a todos os recursos do sistema.
+          </div>
+        }
+
+        <div class="mt-2 mb-5 d-flex gap-2 border-top pt-4">
+          <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+          </button>
+
+          <button type="button" [routerLink]="['/admin/role-group', roleGroupRef.id, 'edit']" class="btn btn-primary">
+            <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (roleItem(); as roleItemRef) {
+      <div>
+        <h2 data-cy="roleItemDetailsHeading">
+          <fa-icon icon="key" class="me-2 text-primary"></fa-icon>
+          <span jhiTranslate="despachoControlApp.roleItem.detail.title">Detalhes da Permissão</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <div class="row mt-4">
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleItem.id">Código</label>
+            <input type="text" class="form-control bg-light" [value]="roleItemRef.id" readonly />
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleItem.actionKey">Chave da Ação</label>
+            <input type="text" class="form-control bg-light" [value]="roleItemRef.actionKey" readonly />
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold" jhiTranslate="despachoControlApp.roleItem.label">Rótulo/Descrição</label>
+            <textarea class="form-control bg-light" [value]="roleItemRef.label" readonly rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

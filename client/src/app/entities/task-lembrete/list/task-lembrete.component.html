@@ -1,0 +1,173 @@
+<div>
+  <h2 id="page-heading" data-cy="TaskLembreteHeading">
+    <span jhiTranslate="despachoControlApp.taskLembrete.home.title">Lembretes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span class="d-none d-md-inline" jhiTranslate="despachoControlApp.taskLembrete.home.refreshListLabel">Atualizar</span>
+      </button>
+
+      <a id="jh-create-entity" class="btn btn-primary jh-create-entity" [routerLink]="['/task-lembrete/new']">
+        <fa-icon icon="plus"></fa-icon>
+        <span class="d-none d-md-inline" jhiTranslate="despachoControlApp.taskLembrete.home.createLabel">Novo Lembrete</span>
+      </a>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+  <jhi-alert />
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'received'" (click)="switchTab('received')">
+        <fa-icon icon="inbox"></fa-icon>
+        Recebidos
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'sent'" (click)="switchTab('sent')">
+        <fa-icon icon="paper-plane"></fa-icon>
+        Enviados
+      </button>
+    </li>
+  </ul>
+
+  @if (taskLembretes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>Nenhum lembrete encontrado.</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+
+      <!-- RECEIVED TAB -->
+      @if (activeTab === 'received') {
+        <table class="table table-striped" aria-describedby="page-heading">
+          <thead>
+            <tr>
+              <th scope="col">De</th>
+              <th scope="col">Título</th>
+              <th scope="col">Descrição</th>
+              <th scope="col">Prazo</th>
+              <th scope="col">Status</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of taskLembretes(); track trackId(t)) {
+              <tr data-cy="entityTable">
+                <td>{{ t.createdBy?.login ?? '—' }}</td>
+                <td>
+                  <a [routerLink]="['/task-lembrete', t.id, 'view']">{{ t.titulo }}</a>
+                  @if (t.isCritical) {
+                    <span class="badge bg-danger ms-2" style="font-size: 0.65rem; vertical-align: middle;">Crítico</span>
+                  }
+                </td>
+                <td>{{ t.descricao }}</td>
+                <td>{{ t.dueDate | formatMediumDatetime }}</td>
+                <td>
+                  <span class="badge" [class.bg-warning]="t.status === 'PENDENTE'" [class.bg-success]="t.status === 'CONCLUIDO'">
+                    {{ t.status }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <div class="btn-group">
+                    <a [routerLink]="['/task-lembrete', t.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                      <fa-icon icon="eye"></fa-icon>
+                      <span class="d-none d-md-inline">Ver</span>
+                    </a>
+                    <button type="button" (click)="delete(t)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                      <fa-icon icon="times"></fa-icon>
+                      <span class="d-none d-md-inline">Excluir</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <!-- SENT TAB -->
+      @if (activeTab === 'sent') {
+        <table class="table table-striped" aria-describedby="page-heading">
+          <thead>
+            <tr>
+              <th scope="col">Para</th>
+              <th scope="col">Título</th>
+              <th scope="col">Status</th>
+              <th scope="col">Prazo</th>
+              <th scope="col">Resposta</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of taskLembretes(); track trackId(t)) {
+              <tr data-cy="entityTable">
+                <td>{{ t.assignedTo?.login ?? '—' }}</td>
+                <td>
+                  <a [routerLink]="['/task-lembrete', t.id, 'view']">{{ t.titulo }}</a>
+                  @if (t.isCritical) {
+                    <span class="badge bg-danger ms-2" style="font-size: 0.65rem; vertical-align: middle;">Crítico</span>
+                  }
+                </td>
+                <td>
+                  <span class="badge" [class.bg-warning]="t.status === 'PENDENTE'" [class.bg-success]="t.status === 'CONCLUIDO'">
+                    {{ t.status }}
+                  </span>
+                </td>
+                <td>{{ t.dueDate | formatMediumDatetime }}</td>
+                <td>
+                  @if (t.reply) {
+                    <span class="text-muted fst-italic" title="{{ t.reply }}">
+                      {{ t.reply | slice: 0 : 60 }}{{ (t.reply?.length ?? 0) > 60 ? '…' : '' }}
+                    </span>
+                  } @else {
+                    <span class="text-muted">—</span>
+                  }
+                </td>
+                <td class="text-end">
+                  <div class="btn-group">
+                    <a [routerLink]="['/task-lembrete', t.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                      <fa-icon icon="eye"></fa-icon>
+                      <span class="d-none d-md-inline">Ver</span>
+                    </a>
+                    <a [routerLink]="['/task-lembrete', t.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                      <fa-icon icon="pencil-alt"></fa-icon>
+                      <span class="d-none d-md-inline">Editar</span>
+                    </a>
+                    <button type="button" (click)="delete(t)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                      <fa-icon icon="times"></fa-icon>
+                      <span class="d-none d-md-inline">Excluir</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+    </div>
+  }
+
+  @if (taskLembretes().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

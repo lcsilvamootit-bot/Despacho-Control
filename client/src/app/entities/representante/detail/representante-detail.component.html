@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (representante(); as representanteRef) {
+      <div>
+        <h2 data-cy="representanteDetailsHeading">
+          <span jhiTranslate="despachoControlApp.representante.detail.title">Representante</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.representante.id">Id</span></dt>
+          <dd>
+            <span>{{ representanteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.nomeCompleto">Nome Completo</span></dt>
+          <dd>
+            <span>{{ representanteRef.nomeCompleto }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.cpf">CPF</span></dt>
+          <dd>
+            <span>{{ representanteRef.cpf }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.rg">RG</span></dt>
+          <dd>
+            <span>{{ representanteRef.rg }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.telefone">Telefone</span></dt>
+          <dd>
+            <span>{{ representanteRef.telefone }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.email">E-mail</span></dt>
+          <dd>
+            <span>{{ representanteRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.representante.empresa">Empresa</span></dt>
+          <dd>
+            @if (representante()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', representante()!.empresa?.id, 'view']">{{ representanteRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/representante', representanteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

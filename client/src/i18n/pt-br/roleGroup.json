@@ -1,0 +1,28 @@
+{
+  "despachoControlApp": {
+    "roleGroup": {
+      "home": {
+        "title": "Grupos de Permissões",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Grupo",
+        "createOrEditLabel": "Criar ou editar Grupo",
+        "notFound": "Nenhum Grupo de Permissões encontrado"
+      },
+      "created": "Um novo Grupo de Permissões foi criado com o identificador {{ param }}",
+      "updated": "Um Grupo de Permissões foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Grupo de Permissões foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir o Grupo de Permissões {{ id }}?"
+      },
+      "detail": {
+        "title": "Detalhes do Grupo de Permissões"
+      },
+      "id": "Código",
+      "name": "Nome",
+      "description": "Descrição",
+      "hasFullAccess": "Acesso Total (Admin Master)",
+      "roleItem": "Permissão",
+      "user": "Usuário"
+    }
+  }
+}

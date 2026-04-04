@@ -1,0 +1,181 @@
+<div>
+  <h2 id="page-heading" data-cy="EmpresaHeading">
+    <span jhiTranslate="despachoControlApp.empresa.home.title">Empresas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="despachoControlApp.empresa.home.refreshListLabel">Atualizar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-empresa"
+        [routerLink]="['/empresa/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="despachoControlApp.empresa.home.createLabel">Criar novo Empresa</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (empresas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="despachoControlApp.empresa.home.notFound">Nenhum Empresa encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.id">Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="razaoSocial">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.razaoSocial">Razao Social</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nomeFantasia">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.nomeFantasia">Nome Fantasia</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cnpj">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.cnpj">Cnpj</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ie">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.ie">Ie</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="im">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.im">Im</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cnae">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.cnae">Cnae</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="porte">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.porte">Porte</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="categoria">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.categoria">Categoria</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdAt">
+              <div class="d-flex">
+                <span jhiTranslate="despachoControlApp.empresa.createdAt">Created At</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (empresa of empresas(); track trackId(empresa)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/empresa', empresa.id, 'view']">{{ empresa.id }}</a>
+              </td>
+              <td>{{ empresa.razaoSocial }}</td>
+              <td>{{ empresa.nomeFantasia }}</td>
+              <td>{{ empresa.cnpj }}</td>
+              <td>{{ empresa.ie }}</td>
+              <td>{{ empresa.im }}</td>
+              <td>
+                @for (cnae of empresa.cnaes; track $index) {
+                  <span>{{ cnae.codigoCnae }}{{ !$last ? ', ' : '' }}</span>
+                }
+              </td>
+              <td>{{ empresa.porte }}</td>
+              <td>{{ empresa.categoria }}</td>
+              <td [jhiTranslate]="'despachoControlApp.StatusEmpresa.' + (empresa.status ?? 'null')">
+                {{ { null: '', ATIVO: 'ATIVO', INATIVO: 'INATIVO' }[empresa.status ?? 'null'] }}
+              </td>
+              <td>{{ empresa.createdAt | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/empresa', empresa.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Visualizar</span>
+                  </a>
+
+                  <a [routerLink]="['/empresa', empresa.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(empresa)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Excluir</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (empresas().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page, totalItems: totalItems, itemsPerPage: itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

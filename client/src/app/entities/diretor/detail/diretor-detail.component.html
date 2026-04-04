@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (diretor(); as diretorRef) {
+      <div>
+        <h2 data-cy="diretorDetailsHeading"><span jhiTranslate="despachoControlApp.diretor.detail.title">Diretor</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.diretor.id">Id</span></dt>
+          <dd>
+            <span>{{ diretorRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.nomeCompleto">Nome Completo</span></dt>
+          <dd>
+            <span>{{ diretorRef.nomeCompleto }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.cpf">Cpf</span></dt>
+          <dd>
+            <span>{{ diretorRef.cpf }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.rg">Rg</span></dt>
+          <dd>
+            <span>{{ diretorRef.rg }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.cargo">Cargo</span></dt>
+          <dd>
+            <span>{{ diretorRef.cargo }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.profissao">Profissao</span></dt>
+          <dd>
+            <span>{{ diretorRef.profissao }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.isAssinantePrincipal">Is Assinante Principal</span></dt>
+          <dd>
+            <span>{{ diretorRef.isAssinantePrincipal }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.diretor.empresa">Empresa</span></dt>
+          <dd>
+            @if (diretor()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', diretor()!.empresa?.id, 'view']">{{ diretorRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/diretor', diretorRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

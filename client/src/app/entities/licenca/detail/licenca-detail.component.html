@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (licenca(); as licencaRef) {
+      <div>
+        <h2 data-cy="licencaDetailsHeading"><span jhiTranslate="despachoControlApp.licenca.detail.title">Licenca</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.licenca.id">Id</span></dt>
+          <dd>
+            <span>{{ licencaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.orgao">Orgao</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.OrgaoEmissor.' + (licencaRef.orgao ?? 'null')">{{
+              { null: '', IBAMA: 'IBAMA', EXERCITO: 'EXERCITO', PC: 'PC', PF: 'PF' }[licencaRef.orgao ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.servico">Servico</span></dt>
+          <dd>
+            <span>{{ licencaRef.servico }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.operacao">Operacao</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.TipoOperacao.' + (licencaRef.operacao ?? 'null')">{{
+              { null: '', RENOVACAO: 'RENOVACAO', ALTERACAO: 'ALTERACAO', CONCESSAO: 'CONCESSAO' }[licencaRef.operacao ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.motivosAlteracao">Motivos Alteracao</span></dt>
+          <dd>
+            <span>{{ licencaRef.motivosAlteracao }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.numeroLicenca">Numero Licenca</span></dt>
+          <dd>
+            <span>{{ licencaRef.numeroLicenca }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.numeroProtocolo">Numero Protocolo</span></dt>
+          <dd>
+            <span>{{ licencaRef.numeroProtocolo }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.StatusLicenca.' + (licencaRef.status ?? 'null')">{{
+              { null: '', VIGENTE: 'VIGENTE', VENCIDA: 'VENCIDA', EM_RENOVACAO: 'EM_RENOVACAO', CANCELADA: 'CANCELADA' }[
+                licencaRef.status ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.dataEmissao">Data Emissao</span></dt>
+          <dd>
+            <span>{{ licencaRef.dataEmissao | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.dataVencimento">Data Vencimento</span></dt>
+          <dd>
+            <span>{{ licencaRef.dataVencimento | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.dataLimiteRetorno">Data Limite Retorno</span></dt>
+          <dd>
+            <span>{{ licencaRef.dataLimiteRetorno | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.valorTaxa">Valor Taxa</span></dt>
+          <dd>
+            <span>{{ licencaRef.valorTaxa }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.apostilamento">Apostilamento</span></dt>
+          <dd>
+            <span>{{ licencaRef.apostilamento }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.informacoesUteis">Informacoes Uteis</span></dt>
+          <dd>
+            <span>{{ licencaRef.informacoesUteis }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.observacoes">Observacoes</span></dt>
+          <dd>
+            <span>{{ licencaRef.observacoes }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.licenca.empresa">Empresa</span></dt>
+          <dd>
+            @if (licenca()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', licenca()!.empresa?.id, 'view']">{{ licencaRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/licenca', licencaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

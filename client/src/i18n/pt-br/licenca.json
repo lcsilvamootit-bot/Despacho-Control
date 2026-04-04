@@ -1,0 +1,38 @@
+{
+  "despachoControlApp": {
+    "licenca": {
+      "home": {
+        "title": "Licencas",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Licenca",
+        "createOrEditLabel": "Criar ou editar Licenca",
+        "notFound": "Nenhum Licenca encontrado"
+      },
+      "created": "Um novo Licenca foi criado com o identificador {{ param }}",
+      "updated": "Um Licenca foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Licenca foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Licenca {{ id }}?"
+      },
+      "detail": {
+        "title": "Licenca"
+      },
+      "id": "Id",
+      "orgao": "Orgao",
+      "servico": "Servico",
+      "operacao": "Operacao",
+      "motivosAlteracao": "Motivos Alteracao",
+      "numeroLicenca": "Numero Licenca",
+      "numeroProtocolo": "Numero Protocolo",
+      "status": "Status",
+      "dataEmissao": "Data Emissao",
+      "dataVencimento": "Data Vencimento",
+      "dataLimiteRetorno": "Data Limite Retorno",
+      "valorTaxa": "Valor Taxa",
+      "apostilamento": "Apostilamento",
+      "informacoesUteis": "Informacoes Uteis",
+      "observacoes": "Observacoes",
+      "empresa": "Empresa"
+    }
+  }
+}

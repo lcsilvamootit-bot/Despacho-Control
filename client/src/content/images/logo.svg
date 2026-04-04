@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 45" width="250" height="45">
+  <defs>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A3A5A" />
+      <stop offset="100%" stop-color="#2c3e50" />
+    </linearGradient>
+  </defs>
+  
+  <text 
+    x="0" 
+    y="32" 
+    font-family="'Brush Script MT', 'Dancing Script', 'Pacifico', cursive" 
+    font-size="34" 
+    font-weight="500" 
+    fill="url(#textGrad)"
+  >
+    Despacho Control
+  </text>
+  
+  <path d="M 2 40 L 230 40" stroke="#d4af37" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="230" cy="40" r="3" fill="#d4af37" />
+</svg>

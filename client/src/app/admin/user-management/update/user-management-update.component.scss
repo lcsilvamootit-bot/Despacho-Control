@@ -1,0 +1,29 @@
+.bg-light-hover {
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+  }
+}
+
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+.border-primary-subtle {
+  border: 2px solid #cfe2ff !important;
+}
+
+.custom-checkbox {
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+}
+
+.custom-switch {
+  width: 2.5rem;
+  height: 1.25rem;
+  cursor: pointer;
+}

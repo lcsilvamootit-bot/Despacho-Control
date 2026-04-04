@@ -1,0 +1,169 @@
+<div class="d-flex justify-content-center">
+  <div class="col-10">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-role-group-heading"
+        data-cy="RoleGroupCreateUpdateHeading"
+        jhiTranslate="despachoControlApp.roleGroup.home.createOrEditLabel"
+      >
+        Criar ou editar Grupo de Permissões
+      </h2>
+
+      <div class="card p-4 shadow-sm mb-4">
+        <jhi-alert-error />
+
+        <div class="row">
+          @if (editForm.controls.id.value !== null) {
+            <div class="col-md-2 mb-3">
+              <label class="form-label" for="field_id" jhiTranslate="despachoControlApp.roleGroup.id">Código</label>
+              <input type="text" class="form-control bg-light" name="id" id="field_id" data-cy="id" formControlName="id" readonly />
+            </div>
+          }
+
+          <div class="col-md-5 mb-3">
+            <label class="form-label fw-bold" for="field_name" jhiTranslate="despachoControlApp.roleGroup.name">Nome</label>
+            <input type="text" class="form-control" name="name" id="field_name" data-cy="name" formControlName="name" />
+            @if (editForm.get('name')!.invalid && (editForm.get('name')!.dirty || editForm.get('name')!.touched)) {
+              <div class="text-danger">
+                <small jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              </div>
+            }
+          </div>
+
+          <div class="col-md-5 mb-3">
+            <label class="form-label fw-bold" for="field_description" jhiTranslate="despachoControlApp.roleGroup.description"
+              >Descrição</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              name="description"
+              id="field_description"
+              data-cy="description"
+              formControlName="description"
+            />
+          </div>
+        </div>
+
+        <div class="form-check form-switch mt-2 mb-4">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            name="hasFullAccess"
+            id="field_hasFullAccess"
+            data-cy="hasFullAccess"
+            formControlName="hasFullAccess"
+          />
+          <label class="form-check-label fw-bold ms-2" for="field_hasFullAccess" jhiTranslate="despachoControlApp.roleGroup.hasFullAccess">
+            Administrador Master (Acesso Total)
+          </label>
+        </div>
+      </div>
+
+      <!-- Matriz de Permissões (Só aparece se NÃO for Administrador Master) -->
+      @if (!editForm.get('hasFullAccess')?.value) {
+        <div class="mt-4 fade-in">
+          <h3 class="mb-3 fs-5 fw-bold text-muted">Matriz de Permissões</h3>
+
+          <div ngbAccordion>
+            @for (menu of groupedRoleItems; track menu.name) {
+              <div ngbAccordionItem [collapsed]="false">
+                <h2 ngbAccordionHeader>
+                  <button ngbAccordionButton type="button" class="fw-bold bg-light d-flex align-items-center gap-3">
+                    <!-- Checkbox Selecionar Todos -->
+                    <span class="select-all-wrapper" (click)="toggleAllInMenu(menu, $event)">
+                      <input
+                        type="checkbox"
+                        class="form-check-input mt-0 me-1"
+                        [checked]="isAllMenuSelected(menu)"
+                        [indeterminate]="isMenuIndeterminate(menu)"
+                        (click)="$event.stopPropagation()"
+                        (change)="toggleAllInMenu(menu, $event)"
+                        title="Selecionar todos de {{ menu.name }}"
+                      />
+                    </span>
+                    <fa-icon icon="folder" class="me-1 text-primary"></fa-icon>
+                    {{ menu.name }}
+                    <small class="ms-auto text-muted fw-normal">
+                      {{ countSelectedInMenu(menu) }}/{{ getAllRolesInMenu(menu).length }} selecionados
+                    </small>
+                  </button>
+                </h2>
+                <div ngbAccordionCollapse>
+                  <div ngbAccordionBody>
+                    <ng-template>
+                      <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                          <thead class="table-light">
+                            <tr>
+                              <th class="w-50">Tela / Recurso</th>
+                              @for (action of availableActions; track action) {
+                                <th class="text-center">{{ action }}</th>
+                              }
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (tela of menu.telas; track tela.name) {
+                              <tr>
+                                <td class="fw-medium text-secondary">{{ tela.name }}</td>
+                                @for (action of availableActions; track action) {
+                                  <td class="text-center">
+                                    @if (tela.roles[action]; as role) {
+                                      <div class="form-check d-flex justify-content-center">
+                                        <input
+                                          type="checkbox"
+                                          class="form-check-input custom-checkbox"
+                                          [checked]="isRoleSelected(role)"
+                                          (change)="toggleRole(role)"
+                                        />
+                                      </div>
+                                    } @else {
+                                      <span class="text-muted small">-</span>
+                                    }
+                                  </td>
+                                }
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="alert alert-info shadow-sm mt-4 fade-in">
+          <fa-icon icon="info-circle" class="me-2"></fa-icon>
+          <strong>Configuração simplificada:</strong> Este grupo possui acesso total a todos os menus e recursos do sistema.
+        </div>
+      }
+
+      <div class="mt-5 mb-5 d-flex justify-content-end gap-2 border-top pt-4">
+        <button
+          type="button"
+          id="cancel-save"
+          data-cy="entityCreateCancelButton"
+          class="btn btn-secondary px-4 rounded-pill"
+          (click)="previousState()"
+        >
+          <fa-icon icon="ban" class="me-1"></fa-icon>
+          <span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary px-4 rounded-pill shadow"
+        >
+          <fa-icon icon="save" class="me-1"></fa-icon>
+          <span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

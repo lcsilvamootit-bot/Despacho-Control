@@ -1,0 +1,9 @@
+{
+  "despachoControlApp": {
+    "StatusTask": {
+      "null": "",
+      "PENDENTE": "PENDENTE",
+      "CONCLUIDO": "CONCLUIDO"
+    }
+  }
+}

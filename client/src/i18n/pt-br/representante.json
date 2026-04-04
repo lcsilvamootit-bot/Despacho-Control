@@ -1,0 +1,26 @@
+{
+  "despachoControlApp": {
+    "representante": {
+      "home": {
+        "title": "Representantes",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Representante",
+        "createOrEditLabel": "Criar ou editar Representante",
+        "notFound": "Nenhum Representante encontrado"
+      },
+      "created": "Um novo Representante foi criado com o identificador {{ param }}",
+      "updated": "Um Representante foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Representante foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Representante {{ id }}?"
+      },
+      "detail": {
+        "title": "Representante"
+      },
+      "id": "Id",
+      "nome": "Nome",
+      "telefone": "Telefone",
+      "empresa": "Empresa"
+    }
+  }
+}

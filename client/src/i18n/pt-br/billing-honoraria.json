@@ -1,0 +1,24 @@
+{
+  "despachoControlApp": {
+    "billingHonoraria": {
+      "home": {
+        "title": "Honorários e Faturamento",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Honorário",
+        "createOrEditLabel": "Criar ou editar Honorário",
+        "notFound": "Nenhum Honorário encontrado"
+      },
+      "delete": {
+        "question": "Tem certeza de que deseja excluir o Honorário {{ id }}?"
+      },
+      "detail": {
+        "title": "Honorário"
+      },
+      "id": "ID",
+      "tipoCobranca": "Tipo de Cobrança",
+      "valorBase": "Valor Base",
+      "diaVencimento": "Dia do Vencimento",
+      "empresa": "Empresa"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+export enum CategoriaEmpresa {
+  COMERCIO = 'COMERCIO',
+  INDUSTRIA = 'INDUSTRIA',
+  SERVICO = 'SERVICO',
+  AGRONEGOCIO = 'AGRONEGOCIO',
+  OUTROS = 'OUTROS',
+}

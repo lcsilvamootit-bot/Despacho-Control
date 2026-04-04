@@ -1,0 +1,11 @@
+{
+  "despachoControlApp": {
+    "StatusLicenca": {
+      "null": "",
+      "VIGENTE": "VIGENTE",
+      "VENCIDA": "VENCIDA",
+      "EM_RENOVACAO": "EM_RENOVACAO",
+      "CANCELADA": "CANCELADA"
+    }
+  }
+}

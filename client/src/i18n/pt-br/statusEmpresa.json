@@ -1,0 +1,9 @@
+{
+  "despachoControlApp": {
+    "StatusEmpresa": {
+      "null": "",
+      "ATIVO": "ATIVO",
+      "INATIVO": "INATIVO"
+    }
+  }
+}

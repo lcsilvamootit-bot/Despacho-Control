@@ -1,0 +1,63 @@
+<div>
+  @if (account() !== null) {
+    <!-- ÁREA LOGADA (DASHBOARD BÁSICO) -->
+    <div class="row">
+      <div class="col-md-12 text-center mt-4">
+        <h1 class="display-4"><span jhiTranslate="home.title">Bem-vindo(a) ao Despacho Control</span></h1>
+        @if (account(); as accountRef) {
+          <div class="alert alert-success mt-4 d-inline-block">
+            <span id="home-logged-message" jhiTranslate="home.logged.message" [translateValues]="{ username: accountRef.login }">
+              Você está logado como &quot;{{ accountRef.login }}&quot;.
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <!-- ÁREA DESLOGADA (CORPORATIVA E SÉRIA) -->
+    <div class="hero-corporate d-flex align-items-center justify-content-center text-center">
+      <div class="hero-content">
+        <h1 class="display-3 fw-bold mb-3">Gestão Inteligente e Segura</h1>
+        <p class="lead mb-4">
+          O Despacho Control centraliza fluxos de licenças, cadastros e monitoramentos documentais com máxima rastreabilidade legal.
+        </p>
+        <div>
+          <button class="btn btn-primary btn-lg me-3 px-4 py-2" (click)="login()">Acessar Plataforma</button>
+          <button class="btn btn-outline-light btn-lg px-4 py-2" routerLink="/account/register">Criar uma Conta</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pt-5 mt-4 text-center">
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon-box">
+          <fa-icon icon="shield-alt"></fa-icon>
+          <h3 class="h5 fw-bold">Segurança e Conformidade</h3>
+          <p class="text-muted">
+            Garantia no gerenciamento de produtos controlados, controle de acessos fino por grupos de permissões e registros de auditoria em
+            conformidade com as exigências legais.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon-box">
+          <fa-icon icon="chart-line"></fa-icon>
+          <h3 class="h5 fw-bold">Rastreabilidade Total</h3>
+          <p class="text-muted">
+            Acompanhe cronogramas de licenças e alvarás, notificações integradas com alertas para datas de renovação de modo proativo.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-icon-box">
+          <fa-icon icon="file-signature"></fa-icon>
+          <h3 class="h5 fw-bold">Cadastros Centralizados</h3>
+          <p class="text-muted">
+            Matriz unificada para empresas, diretorias e representantes. Uma visão sistêmica entre a empresa e os produtos que ela
+            despacha/controla.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

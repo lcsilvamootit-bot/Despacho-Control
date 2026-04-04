@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (contato(); as contatoRef) {
+      <div>
+        <h2 data-cy="contatoDetailsHeading"><span jhiTranslate="despachoControlApp.contato.detail.title">Contato</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.contato.id">Id</span></dt>
+          <dd>
+            <span>{{ contatoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.nome">Nome</span></dt>
+          <dd>
+            <span>{{ contatoRef.nome }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.departamento">Departamento</span></dt>
+          <dd>
+            <span>{{ contatoRef.departamento }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.TipoContato.' + (contatoRef.tipo ?? 'null')">{{
+              { null: '', NF: 'NF', COBRANCA: 'COBRANCA', MAPAS: 'MAPAS', GERAL: 'GERAL' }[contatoRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.email">Email</span></dt>
+          <dd>
+            <span>{{ contatoRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.telefone">Telefone</span></dt>
+          <dd>
+            <span>{{ contatoRef.telefone }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.contato.empresa">Empresa</span></dt>
+          <dd>
+            @if (contato()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', contato()!.empresa?.id, 'view']">{{ contatoRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/contato', contatoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+export enum StatusLicenca {
+  VIGENTE = 'VIGENTE',
+
+  VENCIDA = 'VENCIDA',
+
+  EM_RENOVACAO = 'EM_RENOVACAO',
+
+  CANCELADA = 'CANCELADA',
+}

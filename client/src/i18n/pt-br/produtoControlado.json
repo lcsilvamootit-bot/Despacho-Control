@@ -1,0 +1,28 @@
+{
+  "despachoControlApp": {
+    "produtoControlado": {
+      "home": {
+        "title": "Produto Controlados",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Produto Controlado",
+        "createOrEditLabel": "Criar ou editar Produto Controlado",
+        "notFound": "Nenhum Produto Controlado encontrado"
+      },
+      "created": "Um novo Produto Controlado foi criado com o identificador {{ param }}",
+      "updated": "Um Produto Controlado foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Produto Controlado foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Produto Controlado {{ id }}?"
+      },
+      "detail": {
+        "title": "Produto Controlado"
+      },
+      "id": "Id",
+      "ncm": "Ncm",
+      "nomeQuimico": "Nome Quimico",
+      "onuCode": "Onu Code",
+      "grauPericulosidade": "Grau Periculosidade",
+      "empresaProduto": "Empresa Produto"
+    }
+  }
+}

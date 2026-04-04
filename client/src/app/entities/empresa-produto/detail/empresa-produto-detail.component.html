@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (empresaProduto(); as empresaProdutoRef) {
+      <div>
+        <h2 data-cy="empresaProdutoDetailsHeading">
+          <span jhiTranslate="despachoControlApp.empresaProduto.detail.title">Empresa Produto</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">Código</span></dt>
+          <dd>
+            <span>{{ empresaProdutoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresaProduto.cotaMaximaKgAno">Cota Maxima Kg Ano</span></dt>
+          <dd>
+            <span>{{ empresaProdutoRef.cotaMaximaKgAno }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresaProduto.empresa">Empresa</span></dt>
+          <dd>
+            @if (empresaProduto()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', empresaProduto()!.empresa?.id, 'view']">{{ empresaProdutoRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.empresaProduto.produto">Produto</span></dt>
+          <dd>
+            @if (empresaProduto()!.produto) {
+              <div>
+                <a [routerLink]="['/produto-controlado', empresaProduto()!.produto?.id, 'view']">{{ empresaProdutoRef.produto?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/empresa-produto', empresaProdutoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

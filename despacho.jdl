@@ -1,0 +1,135 @@
+enum StatusEmpresa {
+    ATIVO, INATIVO
+}
+
+enum TipoEndereco {
+    MATRIZ, FABRICA, ESCRITORIO, COBRANCA
+}
+
+enum OrgaoEmissor {
+    IBAMA, EXERCITO, PC, PF
+}
+
+enum TipoOperacao {
+    RENOVACAO, ALTERACAO, CONCESSAO
+}
+
+enum StatusLicenca {
+    VIGENTE, VENCIDA, EM_RENOVACAO, CANCELADA
+}
+
+enum TipoContato {
+    NF, COBRANCA, MAPAS, GERAL
+}
+
+enum StatusTask {
+    PENDENTE, CONCLUIDO
+}
+
+entity Empresa {
+    id UUID
+    razaoSocial String required
+    nomeFantasia String required
+    cnpj String required
+    ie String
+    im String
+    cnae String
+    porte String
+    categoria String
+    status StatusEmpresa
+    createdAt ZonedDateTime
+}
+
+entity Diretor {
+    id UUID
+    nomeCompleto String required
+    cpf String required
+    rg String required
+    cargo String
+    profissao String
+    isAssinantePrincipal Boolean
+}
+
+entity Representante {
+    id UUID
+    nome String required
+    telefone String required
+}
+
+entity Endereco {
+    id UUID
+    tipo TipoEndereco required
+    cep String required
+    logradouro String required
+    numero String required
+    complemento String
+    bairro String required
+    cidade String required
+    uf String required maxlength(2)
+}
+
+entity ProdutoControlado {
+    id UUID
+    ncm String required
+    nomeQuimico String required
+    onuCode String
+    grauPericulosidade String
+}
+
+entity EmpresaProduto {
+    cotaMaximaKgAno Float
+}
+
+entity Licenca {
+    id UUID
+    orgao OrgaoEmissor required
+    servico String required
+    operacao TipoOperacao required
+    motivosAlteracao String
+    numeroLicenca String
+    numeroProtocolo String
+    status StatusLicenca required
+    dataEmissao LocalDate
+    dataVencimento LocalDate
+    dataLimiteRetorno LocalDate
+    valorTaxa Float
+    apostilamento TextBlob
+    informacoesUteis TextBlob
+    observacoes TextBlob
+}
+
+entity Contato {
+    id UUID
+    nome String required
+    departamento String
+    tipo TipoContato required
+    email String
+    telefone String
+}
+
+entity TaskLembrete {
+    id UUID
+    titulo String required
+    descricao TextBlob
+    dueDate ZonedDateTime
+    status StatusTask required
+}
+
+relationship OneToMany {
+    Empresa to Endereco{empresa}
+    Empresa to Contato{empresa}
+    Empresa to Representante{empresa}
+    Empresa to Diretor{empresa}
+    Empresa to EmpresaProduto{empresa}
+    ProdutoControlado to EmpresaProduto{produto}
+    Empresa to Licenca{empresa}
+}
+
+// Para usar relacionamentos com Users nativos precisamos adicionar via UserManagement depois ou usar ManyToOne
+relationship ManyToOne {
+    TaskLembrete{assignedTo} to User with builtInEntity
+}
+
+paginate Empresa, Diretor, Representante, Endereco, ProdutoControlado, EmpresaProduto, Licenca, Contato, TaskLembrete with pagination
+service all with serviceClass
+dto all with mapstruct

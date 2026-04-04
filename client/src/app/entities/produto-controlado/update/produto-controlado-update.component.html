@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-produto-controlado-heading"
+        data-cy="ProdutoControladoCreateUpdateHeading"
+        jhiTranslate="despachoControlApp.produtoControlado.home.createOrEditLabel"
+      >
+        Criar ou editar Produto Controlado
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="despachoControlApp.produtoControlado.id">Id</label>
+            <input type="text" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let ncmRef = editForm.get('ncm')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ncm" jhiTranslate="despachoControlApp.produtoControlado.ncm">Ncm</label>
+          <input type="text" class="form-control" name="ncm" id="field_ncm" data-cy="ncm" formControlName="ncm" />
+          @if (ncmRef.invalid && (ncmRef.dirty || ncmRef.touched)) {
+            <div>
+              @if (editForm.get('ncm')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let nomeQuimicoRef = editForm.get('nomeQuimico')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nomeQuimico" jhiTranslate="despachoControlApp.produtoControlado.nomeQuimico"
+            >Nome Quimico</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="nomeQuimico"
+            id="field_nomeQuimico"
+            data-cy="nomeQuimico"
+            formControlName="nomeQuimico"
+          />
+          @if (nomeQuimicoRef.invalid && (nomeQuimicoRef.dirty || nomeQuimicoRef.touched)) {
+            <div>
+              @if (editForm.get('nomeQuimico')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_onuCode" jhiTranslate="despachoControlApp.produtoControlado.onuCode">Onu Code</label>
+          <input type="text" class="form-control" name="onuCode" id="field_onuCode" data-cy="onuCode" formControlName="onuCode" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_grauPericulosidade" jhiTranslate="despachoControlApp.produtoControlado.grauPericulosidade"
+            >Grau Periculosidade</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="grauPericulosidade"
+            id="field_grauPericulosidade"
+            data-cy="grauPericulosidade"
+            formControlName="grauPericulosidade"
+          />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

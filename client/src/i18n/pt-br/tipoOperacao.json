@@ -1,0 +1,10 @@
+{
+  "despachoControlApp": {
+    "TipoOperacao": {
+      "null": "",
+      "RENOVACAO": "RENOVACAO",
+      "ALTERACAO": "ALTERACAO",
+      "CONCESSAO": "CONCESSAO"
+    }
+  }
+}

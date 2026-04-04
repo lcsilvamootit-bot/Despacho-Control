@@ -1,0 +1,790 @@
+<div class="row justify-content-center">
+  <div class="col-10">
+    <div class="card wizard-card shadow-lg border-0">
+      <div class="card-header bg-dark text-white pt-4 px-4 pb-0">
+        <h2 class="mb-0">
+          {{ isViewMode() ? 'Visualizar Empresa' : (empresa?.id ? 'Editar Empresa' : 'Cadastro de Empresa') }}
+        </h2>
+
+        <!-- Modern Tab Indicators -->
+        <div class="tabs-wrapper mt-4">
+          <div class="tab-item" [class.active]="currentStep() === 1" [class.completed]="currentStep() > 1" (click)="goToStep(1)">
+            <div class="tab-inner">
+              <fa-icon [icon]="faBuilding" class="tab-icon"></fa-icon>
+              <span class="tab-label">Identificação</span>
+            </div>
+          </div>
+          <div class="tab-item" [class.active]="currentStep() === 2" [class.completed]="currentStep() > 2" (click)="goToStep(2)">
+            <div class="tab-inner">
+              <fa-icon [icon]="faMapMarkerAlt" class="tab-icon"></fa-icon>
+              <span class="tab-label">Logística</span>
+            </div>
+          </div>
+          <div class="tab-item" [class.active]="currentStep() === 3" [class.completed]="currentStep() > 3" (click)="goToStep(3)">
+            <div class="tab-inner">
+              <fa-icon [icon]="faUsersCog" class="tab-icon"></fa-icon>
+              <span class="tab-label">Governança</span>
+            </div>
+          </div>
+          <div class="tab-item" [class.active]="currentStep() === 4" [class.completed]="currentStep() > 4" (click)="goToStep(4)">
+            <div class="tab-inner">
+              <fa-icon [icon]="faBoxes" class="tab-icon"></fa-icon>
+              <span class="tab-label">Operacional</span>
+            </div>
+          </div>
+          <div class="tab-item" [class.active]="currentStep() === 5" [class.completed]="currentStep() > 5" (click)="goToStep(5)">
+            <div class="tab-inner">
+              <fa-icon [icon]="faClipboardCheck" class="tab-icon"></fa-icon>
+              <span class="tab-label">Revisão</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body p-5 bg-light">
+        <form [formGroup]="wizardForm">
+          <!-- Step 1: Identificação -->
+          @if (currentStep() === 1) {
+            <div class="step-content animate-in">
+              <div class="d-flex align-items-center mb-4">
+                <div class="step-badge me-3">1</div>
+                <div>
+                  <h3 class="mb-0">Identificação da Empresa</h3>
+                  <p class="text-muted mb-0">Insira os dados cadastrais básicos da organização.</p>
+                </div>
+              </div>
+              <hr class="mb-4" />
+
+              <div [formGroup]="$any(wizardForm.get('step1'))">
+                <div class="row g-4">
+                  <div class="col-md-3">
+                    <label class="form-label fw-bold">Pasta nº</label>
+                    <div class="input-group">
+                      <input
+                        type="number"
+                        class="form-control form-control-lg shadow-sm"
+                        formControlName="pastaNumero"
+                        (blur)="checkPasta()"
+                        [class.is-valid]="isPastaValid() === true"
+                        [class.is-invalid]="isPastaValid() === false"
+                      />
+                      @if (isCheckingPasta()) {
+                        <span class="input-group-text bg-white">
+                          <fa-icon [icon]="faSync" [animation]="'spin'"></fa-icon>
+                        </span>
+                      }
+                      @if (isPastaValid() === true) {
+                        <span class="input-group-text bg-success text-white">
+                          <fa-icon [icon]="faCheckCircle"></fa-icon>
+                        </span>
+                      }
+                    </div>
+                    @if (pastaErrorMessage()) {
+                      <div class="text-danger small mt-1 animate-in">
+                        <fa-icon [icon]="faExclamationTriangle"></fa-icon> {{ pastaErrorMessage() }}
+                      </div>
+                    }
+                  </div>
+                  <div class="col-md-9">
+                    <label class="form-label fw-bold">Razão Social</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm" formControlName="razaoSocial" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-bold">Nome Fantasia</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm" formControlName="nomeFantasia" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-bold">CNPJ</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-lg shadow-sm"
+                      formControlName="cnpj"
+                      mask="XX.XXX.XXX/XXXX-00"
+                      [dropSpecialCharacters]="true"
+                      [showMaskTyped]="false"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-bold">Inscrição Estadual</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm" formControlName="ie" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label fw-bold">Inscrição Municipal</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm" formControlName="im" />
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <div class="section-container bg-white p-3 rounded shadow-sm border">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <label class="form-label fw-bold mb-0 text-primary">CNAE Primário</label>
+                        @if (!isViewMode()) {
+                          <div class="position-relative w-75 ms-3">
+                            <input
+                              type="text"
+                              class="form-control form-control-sm rounded-pill shadow-sm"
+                              placeholder="🔍 Buscar CNAE Primário..."
+                              (input)="onSearchPrimario($event)"
+                            />
+
+                            @if (atividadesPrimariasFiltradas().length > 0) {
+                              <div
+                                class="search-results shadow border rounded bg-white w-100 position-absolute mt-1"
+                                style="z-index: 1001; max-height: 200px; overflow-y: auto"
+                              >
+                                @for (item of atividadesPrimariasFiltradas(); track item.id) {
+                                  <div
+                                    class="result-item p-2 small border-bottom cursor-pointer hover-bg-light"
+                                    (click)="selecionarPrimario(item)"
+                                  >
+                                    {{ item.descricao }}
+                                  </div>
+                                }
+                              </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                      <div class="row g-2 align-items-center">
+                        <div class="col-md-3">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm bg-light fw-bold"
+                            formControlName="cnaePrimario"
+                            placeholder="Código"
+                            readonly
+                          />
+                        </div>
+                        <div class="col-md-9">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm bg-light"
+                            formControlName="cnaePrimarioDescricao"
+                            placeholder="Descrição da atividade"
+                            readonly
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label class="form-label fw-bold m-0">CNAEs Secundários</label>
+                      @if (!isViewMode()) {
+                        <div class="position-relative w-50">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm rounded-pill shadow-sm"
+                            placeholder="🔍 Buscar Secundários..."
+                            (input)="onSearchAtividade($event)"
+                          />
+
+                          @if (atividadesFiltradas().length > 0) {
+                            <div
+                              class="search-results shadow border rounded bg-white w-100 position-absolute mt-1"
+                              style="z-index: 1000; max-height: 200px; overflow-y: auto"
+                            >
+                              @for (item of atividadesFiltradas(); track item.id) {
+                                <div
+                                  class="result-item p-2 small border-bottom cursor-pointer hover-bg-light"
+                                  (click)="selecionarAtividade(item)"
+                                >
+                                  {{ item.descricao }}
+                                </div>
+                              }
+                            </div>
+                          }
+                        </div>
+                      }
+                      <button
+                        *ngIf="!isViewMode()"
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm rounded-pill"
+                        (click)="addCnae()"
+                      >
+                        <fa-icon [icon]="faPlus"></fa-icon> Adicionar Manual
+                      </button>
+                    </div>
+                    <div formArrayName="cnaes" class="row g-2">
+                      @for (cnae of cnaes.controls; track $index) {
+                        <div [formGroupName]="$index" class="col-md-12">
+                          <div class="input-group input-group-sm mb-2 shadow-sm">
+                            <input
+                              type="text"
+                              class="form-control fw-bold"
+                              style="max-width: 120px"
+                              formControlName="codigoCnae"
+                              placeholder="Código"
+                            />
+                            <input
+                              type="text"
+                              class="form-control"
+                              formControlName="descricaoCnae"
+                              placeholder="Descrição da atividade secundária"
+                            />
+                            <button *ngIf="!isViewMode()" class="btn btn-outline-danger" type="button" (click)="removeCnae($index)">
+                              <fa-icon [icon]="faTrash"></fa-icon>
+                            </button>
+                          </div>
+                        </div>
+                      }
+                      @if (cnaes.length === 0) {
+                        <div class="col-12 text-center py-2 bg-white rounded border-dashed">
+                          <small class="text-muted">Nenhum CNAE adicionado.</small>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label fw-bold">Porte</label>
+                    <select class="form-select form-select-lg shadow-sm" formControlName="porte">
+                      <option [ngValue]="null">Selecione...</option>
+                      @for (porte of porteEmpresaValues; track $index) {
+                        <option [value]="porte">{{ porte }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label fw-bold">Categoria</label>
+                    <select class="form-select form-select-lg shadow-sm" formControlName="categoria">
+                      <option [ngValue]="null">Selecione...</option>
+                      @for (cat of categoriaEmpresaValues; track $index) {
+                        <option [value]="cat">{{ cat }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label fw-bold">Status</label>
+                    <select class="form-select form-select-lg shadow-sm" formControlName="status">
+                      @for (status of statusEmpresaValues; track $index) {
+                        <option [value]="status">{{ status }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Step 2: Logística -->
+          @if (currentStep() === 2) {
+            <div class="step-content animate-in" formGroupName="step2">
+              <div class="d-flex align-items-center mb-4">
+                <div class="step-badge me-3">2</div>
+                <div>
+                  <h3 class="mb-0">Logística e Contato</h3>
+                  <p class="text-muted mb-0">Gerencie endereços e pontos de contato.</p>
+                </div>
+              </div>
+              <hr class="mb-4" />
+
+              <div class="section-container mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faMapMarkerAlt" class="text-primary me-2"></fa-icon> Endereços</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-primary btn-sm rounded-pill" (click)="addEndereco()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Novo Endereço
+                  </button>
+                </div>
+
+                <div formArrayName="enderecos">
+                  @for (endereco of enderecos.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                          <span class="badge bg-secondary">Endereço #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeEndereco($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Tipo</label>
+                            <select class="form-select form-select-sm shadow-sm" formControlName="tipo">
+                              @for (tipo of tipoEnderecoValues; track $index) {
+                                <option [value]="tipo">{{ tipo }}</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small fw-semibold">CEP</label>
+                            <input
+                              type="text"
+                              class="form-control form-control-sm shadow-sm"
+                              formControlName="cep"
+                              mask="00000-000"
+                              (blur)="searchCep($index)"
+                            />
+                          </div>
+                          <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Logradouro</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="logradouro" />
+                          </div>
+                          <div class="col-md-2">
+                            <label class="form-label small fw-semibold">Número</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="numero" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Bairro</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="bairro" />
+                          </div>
+                          <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Cidade</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="cidade" />
+                          </div>
+                          <div class="col-md-2">
+                            <label class="form-label small fw-semibold">UF</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="uf" maxlength="2" />
+                          </div>
+                          <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Complemento</label>
+                            <input type="text" class="form-control form-control-sm shadow-sm" formControlName="complemento" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="section-container">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faAddressBook" class="text-info me-2"></fa-icon> Contatos</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-info btn-sm rounded-pill" (click)="addContato()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Novo Contato
+                  </button>
+                </div>
+
+                <div formArrayName="contatos">
+                  @for (contato of contatos.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                          <span class="badge bg-secondary">Contato #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeContato($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-5">
+                            <label class="form-label small">Nome</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="nome" />
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Cargo</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="departamento" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Tipo</label>
+                            <select class="form-select form-select-sm" formControlName="tipo">
+                              @for (tipo of tipoContatoValues; track $index) {
+                                <option [value]="tipo">{{ tipo }}</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label small">Email</label>
+                            <input type="email" class="form-control form-control-sm" formControlName="email" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Telefone</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="telefone" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Step 3: Governança -->
+          @if (currentStep() === 3) {
+            <div class="step-content animate-in" formGroupName="step3">
+              <div class="d-flex align-items-center mb-4">
+                <div class="step-badge me-3">3</div>
+                <div>
+                  <h3 class="mb-0">Governança (Quadro Societário)</h3>
+                  <p class="text-muted mb-0">Registre os diretores e responsáveis legais.</p>
+                </div>
+              </div>
+              <hr class="mb-4" />
+
+              <div class="section-container">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faUsers" class="text-warning me-2"></fa-icon> Diretores</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-warning btn-sm rounded-pill" (click)="addDiretor()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Novo Diretor
+                  </button>
+                </div>
+
+                <div formArrayName="diretores">
+                  @for (diretor of diretores.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                          <span class="badge bg-secondary">Diretor #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeDiretor($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <label class="form-label small">Nome Completo</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="nomeCompleto" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">CPF</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="cpf" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">RG</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="rg" />
+                          </div>
+                          <div class="col-md-5">
+                            <label class="form-label small">Cargo</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="cargo" />
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Profissão</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="profissao" />
+                          </div>
+                          <div class="col-md-2 d-flex align-items-end mb-2">
+                            <div class="form-check">
+                              <input
+                                class="form-check-input"
+                                type="checkbox"
+                                formControlName="isAssinantePrincipal"
+                                id="chk_{{ $index }}"
+                              />
+                              <label class="form-check-label small" for="chk_{{ $index }}">Assinante</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="section-container mt-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faUsers" class="text-info me-2"></fa-icon> Representantes</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-info btn-sm rounded-pill" (click)="addRepresentante()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Novo Representante
+                  </button>
+                </div>
+
+                <div formArrayName="representantes">
+                  @for (rep of representantes.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                          <span class="badge bg-secondary">Representante #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeRepresentante($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <label class="form-label small">Nome Completo</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="nomeCompleto" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">CPF</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="cpf" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">RG</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="rg" />
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label small">Telefone</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="telefone" />
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label small">Email</label>
+                            <input type="email" class="form-control form-control-sm" formControlName="email" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Step 4: Operacional -->
+          @if (currentStep() === 4) {
+            <div class="step-content animate-in" formGroupName="step4">
+              <div class="d-flex align-items-center mb-4">
+                <div class="step-badge me-3">4</div>
+                <div>
+                  <h3 class="mb-0">Dados Operacionais</h3>
+                  <p class="text-muted mb-0">Produtos controlados e licenciamento.</p>
+                </div>
+              </div>
+              <hr class="mb-4" />
+
+              <div class="section-container mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faBoxes" class="text-secondary me-2"></fa-icon> Produtos Controlados</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-secondary btn-sm rounded-pill" (click)="addEmpresaProduto()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Vincular Produto
+                  </button>
+                </div>
+
+                <div formArrayName="empresaProdutos">
+                  @for (ep of empresaProdutos.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                          <span class="badge bg-light text-dark">Produto #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeEmpresaProduto($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-8">
+                            <label class="form-label small">Produto</label>
+                            <select class="form-select form-select-sm" formControlName="produto" [compareWith]="compareProduto">
+                              @for (prod of produtosControlados; track prod.id) {
+                                <option [ngValue]="prod">{{ prod.nomeQuimico }} (NCM: {{ prod.ncm }})</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Cota (kg/ano)</label>
+                            <input type="number" class="form-control form-control-sm" formControlName="cotaMaximaKgAno" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="section-container">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold m-0"><fa-icon [icon]="faIdCard" class="text-primary me-2"></fa-icon> Licenças</h5>
+                  <button *ngIf="!isViewMode()" type="button" class="btn btn-outline-primary btn-sm rounded-pill" (click)="addLicenca()">
+                    <fa-icon [icon]="faPlus"></fa-icon> Nova Licença
+                  </button>
+                </div>
+
+                <div formArrayName="licencas">
+                  @for (lic of licencas.controls; track $index) {
+                    <div [formGroupName]="$index" class="card mb-3 border-0 shadow-sm item-card">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                          <span class="badge bg-light text-dark">Licença #{{ $index + 1 }}</span>
+                          <button *ngIf="!isViewMode()" type="button" class="btn btn-link text-danger p-0" (click)="removeLicenca($index)">
+                            <fa-icon [icon]="faTrash"></fa-icon>
+                          </button>
+                        </div>
+                        <div class="row g-3">
+                          <div class="col-md-3">
+                            <label class="form-label small">Órgão</label>
+                            <select class="form-select form-select-sm" formControlName="orgao">
+                              @for (orgao of orgaoEmissorValues; track $index) {
+                                <option [value]="orgao">{{ orgao }}</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Serviço</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="servico" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Operação</label>
+                            <select class="form-select form-select-sm" formControlName="operacao">
+                              @for (opp of tipoOperacaoValues; track $index) {
+                                <option [value]="opp">{{ opp }}</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Nº Licença</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="numeroLicenca" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Nº Protocolo</label>
+                            <input type="text" class="form-control form-control-sm" formControlName="numeroProtocolo" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Status</label>
+                            <select class="form-select form-select-sm" formControlName="status">
+                              @for (st of statusLicencaValues; track $index) {
+                                <option [value]="st">{{ st }}</option>
+                              }
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Emissão</label>
+                            <input type="date" class="form-control form-control-sm" formControlName="dataEmissao" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Vencimento</label>
+                            <input type="date" class="form-control form-control-sm" formControlName="dataVencimento" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Limite Retorno</label>
+                            <input type="date" class="form-control form-control-sm" formControlName="dataLimiteRetorno" />
+                          </div>
+                          <div class="col-md-3">
+                            <label class="form-label small">Taxa (R$)</label>
+                            <input type="number" class="form-control form-control-sm" formControlName="valorTaxa" />
+                          </div>
+                          <div class="col-md-12">
+                            <label class="form-label small">Motivos de Alteração</label>
+                            <textarea class="form-control form-control-sm" rows="2" formControlName="motivosAlteracao"></textarea>
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Apostilamento</label>
+                            <textarea class="form-control form-control-sm" rows="3" formControlName="apostilamento"></textarea>
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Informações Úteis</label>
+                            <textarea class="form-control form-control-sm" rows="3" formControlName="informacoesUteis"></textarea>
+                          </div>
+                          <div class="col-md-4">
+                            <label class="form-label small">Observações</label>
+                            <textarea class="form-control form-control-sm" rows="3" formControlName="observacoes"></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Step 5: Revisão -->
+          @if (currentStep() === 5) {
+            <div class="step-content animate-in">
+              <div class="d-flex align-items-center mb-4">
+                <div class="step-badge me-3">5</div>
+                <div>
+                  <h3 class="mb-0">Revisão e Finalização</h3>
+                  <p class="text-muted mb-0">Confira os dados antes de salvar.</p>
+                </div>
+              </div>
+              <hr class="mb-4" />
+
+              <div class="alert alert-warning border-0 shadow-sm">
+                <fa-icon [icon]="faExclamationTriangle" class="me-2"></fa-icon>
+                <strong>Atenção:</strong> Ao clicar em finalizar, todos os dados vinculados (endereços, contatos e diretores) serão salvos
+                simultaneamente.
+              </div>
+
+              <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                  <div class="card bg-white border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                      <div class="icon-circle bg-light-primary text-primary mb-3 mx-auto">
+                        <fa-icon [icon]="faBuilding"></fa-icon>
+                      </div>
+                      <h6 class="text-uppercase text-muted small fw-bold mb-3">Empresa</h6>
+                      <h5 class="mb-2">{{ wizardForm.get('step1.razaoSocial')?.value || 'N/A' }}</h5>
+                      <p class="text-muted small mb-0">
+                        {{
+                          wizardForm.get('step1.cnpj')?.value ||
+                            'CNPJ
+                                            não informado'
+                        }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card bg-white border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                      <div class="icon-circle bg-light-success text-success mb-3 mx-auto">
+                        <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
+                      </div>
+                      <h6 class="text-uppercase text-muted small fw-bold mb-3">Logística</h6>
+                      <div class="d-flex justify-content-around">
+                        <div>
+                          <h4 class="mb-0">{{ enderecos.length }}</h4>
+                          <small class="text-muted">Endereços</small>
+                        </div>
+                        <div class="vr mx-2"></div>
+                        <div>
+                          <h4 class="mb-0">{{ contatos.length }}</h4>
+                          <small class="text-muted">Contatos</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card bg-white border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                      <div class="icon-circle bg-light-info text-info mb-3 mx-auto">
+                        <fa-icon [icon]="faUsersCog"></fa-icon>
+                      </div>
+                      <h6 class="text-uppercase text-muted small fw-bold mb-3">Governança</h6>
+                      <h4 class="mb-0">{{ diretores.length }}</h4>
+                      <small class="text-muted">Diretores Registrados</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card bg-white border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                      <div class="icon-circle bg-light-secondary text-secondary mb-3 mx-auto">
+                        <fa-icon [icon]="faChartLine"></fa-icon>
+                      </div>
+                      <h6 class="text-uppercase text-muted small fw-bold mb-3">Atividades</h6>
+                      <h4 class="mb-0">{{ cnaes.length }}</h4>
+                      <small class="text-muted">CNAEs Cadastrados</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </form>
+      </div>
+
+      <div class="card-footer bg-white border-top-0 p-4 d-flex justify-content-between">
+        <button
+          type="button"
+          class="btn btn-light btn-lg px-4 fs-6 fw-bold text-muted border"
+          (click)="prevStep()"
+          [disabled]="currentStep() === 1"
+        >
+          <fa-icon [icon]="faArrowLeft" class="me-2"></fa-icon> Voltar
+        </button>
+
+        @if (currentStep() < totalSteps) {
+          <button type="button" class="btn btn-primary btn-lg px-5 fs-6 fw-bold" (click)="nextStep()">
+            Continuar <fa-icon [icon]="faArrowRight" class="ms-2"></fa-icon>
+          </button>
+        } @else {
+          <button
+            *ngIf="!isViewMode()"
+            type="button"
+            class="btn btn-success btn-lg px-5 fs-6 fw-bold shadow-sm"
+            (click)="save()"
+            [disabled]="isSaving()"
+          >
+            <div class="d-flex align-items-center">
+              @if (isSaving()) {
+                <fa-icon [icon]="faSync" [animation]="'spin'" class="me-2"></fa-icon>
+                <span>Salvando...</span>
+              } @else {
+                <fa-icon [icon]="faSave" class="me-2"></fa-icon>
+                <span>{{ empresa?.id ? 'Salvar Alterações' : 'Finalizar Cadastro' }}</span>
+              }
+            </div>
+          </button>
+          <button *ngIf="isViewMode()" type="button" class="btn btn-info btn-lg px-5 fs-6 fw-bold shadow-sm" [routerLink]="['/empresa']">
+            <fa-icon [icon]="faCheckCircle" class="me-2"></fa-icon> Concluir Visualização
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

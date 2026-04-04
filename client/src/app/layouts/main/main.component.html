@@ -1,0 +1,15 @@
+<div class="d-flex flex-column min-vh-100">
+  <jhi-page-ribbon />
+
+  <div>
+    <router-outlet name="navbar" />
+  </div>
+
+  <div class="container-fluid flex-grow-1">
+    <div class="card jh-card h-100 border-0 shadow-none bg-transparent">
+      <router-outlet />
+    </div>
+  </div>
+
+  <jhi-footer class="mt-auto" />
+</div>

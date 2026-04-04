@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (endereco(); as enderecoRef) {
+      <div>
+        <h2 data-cy="enderecoDetailsHeading"><span jhiTranslate="despachoControlApp.endereco.detail.title">Endereco</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.endereco.id">Id</span></dt>
+          <dd>
+            <span>{{ enderecoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'despachoControlApp.TipoEndereco.' + (enderecoRef.tipo ?? 'null')">{{
+              { null: '', MATRIZ: 'MATRIZ', FABRICA: 'FABRICA', ESCRITORIO: 'ESCRITORIO', COBRANCA: 'COBRANCA' }[enderecoRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.cep">Cep</span></dt>
+          <dd>
+            <span>{{ enderecoRef.cep }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.logradouro">Logradouro</span></dt>
+          <dd>
+            <span>{{ enderecoRef.logradouro }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.numero">Numero</span></dt>
+          <dd>
+            <span>{{ enderecoRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.complemento">Complemento</span></dt>
+          <dd>
+            <span>{{ enderecoRef.complemento }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.bairro">Bairro</span></dt>
+          <dd>
+            <span>{{ enderecoRef.bairro }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.cidade">Cidade</span></dt>
+          <dd>
+            <span>{{ enderecoRef.cidade }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.uf">Uf</span></dt>
+          <dd>
+            <span>{{ enderecoRef.uf }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.endereco.empresa">Empresa</span></dt>
+          <dd>
+            @if (endereco()!.empresa) {
+              <div>
+                <a [routerLink]="['/empresa', endereco()!.empresa?.id, 'view']">{{ enderecoRef.empresa?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/endereco', enderecoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

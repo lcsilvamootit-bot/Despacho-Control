@@ -1,0 +1,276 @@
+<nav data-cy="navbar" class="navbar navbar-light navbar-expand-md bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+      <span class="logo-img"></span>
+      <span class="navbar-version">{{ version }}</span>
+    </a>
+    <a
+      class="navbar-toggler d-lg-none"
+      href="javascript:void(0);"
+      data-toggle="collapse"
+      data-target="#navbarResponsive"
+      aria-controls="navbarResponsive"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      (click)="toggleNavbar()"
+    >
+      <fa-icon icon="bars"></fa-icon>
+    </a>
+    <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
+      @if (account() !== null) {
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a class="nav-link" routerLink="/" (click)="collapseNavbar()">
+              <span>
+                <fa-icon icon="home"></fa-icon>
+                <span jhiTranslate="global.menu.home">Início</span>
+              </span>
+            </a>
+          </li>
+          <!-- jhipster-needle-add-element-to-menu - JHipster will add new menu items here -->
+          <li
+            *jhiHasAnyAuthority="[
+              'CADASTRO_EMPRESA_VIEW',
+              'CADASTRO_DIRETOR_VIEW',
+              'CADASTRO_REPRESENTANTE_VIEW',
+              'CADASTRO_ENDERECO_VIEW',
+              'CADASTRO_PRODUTO_CONTROLADO_VIEW',
+              'CADASTRO_EMPRESA_PRODUTO_VIEW',
+              'CADASTRO_LICENCA_VIEW',
+              'CADASTRO_CONTATO_VIEW',
+              'CADASTRO_TASK_LEMBRETE_VIEW',
+            ]"
+            ngbDropdown
+            class="nav-item dropdown pointer"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu" data-cy="entity">
+              <span>
+                <fa-icon icon="th-list"></fa-icon>
+                <span jhiTranslate="global.menu.entities.main">Entidades</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="entity-menu">
+              <li *jhiHasAnyAuthority="'CADASTRO_EMPRESA_VIEW'">
+                <a
+                  class="dropdown-item"
+                  routerLink="/empresa"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="building" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.empresa">Empresa</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'ROLE_USER'">
+                <a
+                  class="dropdown-item"
+                  routerLink="/pasta"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="folder" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.pasta">Pasta</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'CADASTRO_PRODUTO_CONTROLADO_VIEW'">
+                <a
+                  class="dropdown-item"
+                  routerLink="/produto-controlado"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="flask" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.produtoControlado">Produto Controlado</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'CADASTRO_TASK_LEMBRETE_VIEW'">
+                <a
+                  class="dropdown-item"
+                  routerLink="/task-lembrete"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="tasks" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.taskLembrete">Task Lembrete</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'FINANCE_VIEW'">
+                <a
+                  class="dropdown-item"
+                  routerLink="/billing-honoraria"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="credit-card" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.billingHonoraria">Honorários e Faturamento</span>
+                </a>
+              </li>
+              <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
+            </ul>
+          </li>
+          <li
+            *jhiHasAnyAuthority="['ADMIN_GRUPO_ROLE_VIEW', 'ADMIN_USUARIO_VIEW']"
+            ngbDropdown
+            class="nav-item dropdown pointer"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="admin-menu" data-cy="adminMenu">
+              <span>
+                <fa-icon icon="users-cog"></fa-icon>
+                <span jhiTranslate="global.menu.admin.main">Administração</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="admin-menu">
+              <!-- jhipster-needle-add-element-to-admin-menu - JHipster will add entities to the admin menu here -->
+              <li *jhiHasAnyAuthority="'ADMIN_GRUPO_ROLE_VIEW'">
+                <a class="dropdown-item" routerLink="/admin/role-group" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="users" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.entities.roleGroup">Grupos de Permissões</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'ADMIN_USUARIO_VIEW'">
+                <a class="dropdown-item" routerLink="/admin/user-management" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="users" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.admin.userManagement">Gerenciamento de usuário</span>
+                </a>
+              </li>
+              <li *jhiHasAnyAuthority="'ROLE_ADMIN_MASTER'">
+                <a class="dropdown-item" routerLink="/admin/docs" routerLinkActive="active" (click)="collapseNavbar()">
+                  <fa-icon icon="book" [fixedWidth]="true"></fa-icon>
+                  <span jhiTranslate="global.menu.admin.apidocs">API</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          @if (languages && languages.length > 1) {
+            <li ngbDropdown class="nav-item dropdown pointer" display="dynamic">
+              <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="languagesnavBarDropdown">
+                <span>
+                  <fa-icon icon="flag"></fa-icon>
+                  <span jhiTranslate="global.menu.language">Idioma</span>
+                </span>
+              </a>
+              <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="languagesnavBarDropdown">
+                @for (language of languages; track $index) {
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      [jhiActiveMenu]="language"
+                      href="javascript:void(0);"
+                      (click)="changeLanguage(language); collapseNavbar()"
+                      >{{ language | findLanguageFromKey }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </li>
+          }
+          <!-- Bell notification for task lembretes -->
+          @if (account() !== null) {
+            <li class="nav-item">
+              <a
+                class="nav-link position-relative"
+                routerLink="/task-lembrete"
+                [queryParams]="{ filter: 'received' }"
+                title="Lembretes recebidos"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="bell"></fa-icon>
+                @if (pendingCount() > 0) {
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem">
+                    {{ pendingCount() > 99 ? '99+' : pendingCount() }}
+                  </span>
+                }
+              </a>
+            </li>
+          }
+
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            @let accountRef = account();
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="account-menu" data-cy="accountMenu">
+              @if (!accountRef?.imageUrl) {
+                <span>
+                  <fa-icon icon="user"></fa-icon>
+                  <span jhiTranslate="global.menu.account.main">Conta</span>
+                </span>
+              } @else {
+                <span>
+                  <img [src]="accountRef!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+                </span>
+              }
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+              @if (accountRef !== null) {
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/account/settings"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="settings"
+                  >
+                    <fa-icon icon="wrench" [fixedWidth]="true"></fa-icon>
+                    <span jhiTranslate="global.menu.account.settings">Configuração</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/account/password"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="passwordItem"
+                  >
+                    <fa-icon icon="lock" [fixedWidth]="true"></fa-icon>
+                    <span jhiTranslate="global.menu.account.password">Senha</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
+                    <fa-icon icon="sign-out-alt" [fixedWidth]="true"></fa-icon>
+                    <span jhiTranslate="global.menu.account.logout">Sair</span>
+                  </a>
+                </li>
+              } @else {
+                <li>
+                  <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
+                    <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
+                    <span jhiTranslate="global.menu.account.login">Entrar</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    routerLink="/account/register"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="register"
+                  >
+                    <fa-icon icon="user-plus" [fixedWidth]="true"></fa-icon>
+                    <span jhiTranslate="global.menu.account.register">Criar uma conta</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
+        </ul>
+      }
+    </div>
+  </div>
+</nav>

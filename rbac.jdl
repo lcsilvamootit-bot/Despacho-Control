@@ -1,0 +1,26 @@
+entity User
+
+entity RoleGroup {
+    id UUID
+    name String required maxlength(50)
+    description String maxlength(255)
+    hasFullAccess Boolean
+}
+
+entity RoleItem {
+    id UUID
+    actionKey String required maxlength(100) // Ex: CADASTROS_EMPRESA_VIEW
+    label String maxlength(100)
+}
+
+relationship OneToMany {
+    RoleGroup to RoleItem{roleGroup}
+}
+
+relationship ManyToMany {
+    User{roleGroup} to RoleGroup{user}
+}
+
+paginate RoleGroup, RoleItem with pagination
+service RoleGroup, RoleItem with serviceClass
+dto RoleGroup, RoleItem with mapstruct

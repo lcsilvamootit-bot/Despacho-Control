@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "Despacho Control",
+    "subtitle": "Plataforma de gestão",
+    "logged": {
+      "message": "Você está logado como \"{{username}}\"."
+    },
+    "question": "Acesso rápido:",
+    "link": {
+      "homepage": "Página Inicial",
+      "stackoverflow": "Suporte Técnico",
+      "bugtracker": "Relatar Problema",
+      "chat": "Fale Conosco",
+      "follow": "Redes Sociais"
+    },
+    "like": "Sistema desenvolvido por",
+    "github": "DevsApp"
+  }
+}

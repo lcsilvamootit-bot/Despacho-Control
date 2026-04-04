@@ -1,0 +1,26 @@
+{
+  "despachoControlApp": {
+    "empresaProduto": {
+      "home": {
+        "title": "Empresa Produtos",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar novo Empresa Produto",
+        "createOrEditLabel": "Criar ou editar Empresa Produto",
+        "notFound": "Nenhum Empresa Produto encontrado"
+      },
+      "created": "Um novo Empresa Produto foi criado com o identificador {{ param }}",
+      "updated": "Um Empresa Produto foi atualizado com o identificador {{ param }}",
+      "deleted": "Um Empresa Produto foi excluído com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir Empresa Produto {{ id }}?"
+      },
+      "detail": {
+        "title": "Empresa Produto"
+      },
+      "id": "ID",
+      "cotaMaximaKgAno": "Cota Maxima Kg Ano",
+      "empresa": "Empresa",
+      "produto": "Produto"
+    }
+  }
+}

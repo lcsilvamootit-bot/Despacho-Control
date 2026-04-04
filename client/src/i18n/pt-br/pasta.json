@@ -1,0 +1,25 @@
+{
+  "despachoControlApp": {
+    "pasta": {
+      "home": {
+        "title": "Pastas",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar nova Pasta",
+        "createOrEditLabel": "Criar ou editar Pasta",
+        "notFound": "Nenhuma Pasta encontrada"
+      },
+      "created": "Uma nova Pasta foi criada com o identificador {{ param }}",
+      "updated": "Uma Pasta foi atualizada com o identificador {{ param }}",
+      "deleted": "Uma Pasta foi excluída com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza que deseja excluir a pasta {{ id }}?"
+      },
+      "detail": {
+        "title": "Pasta"
+      },
+      "id": "ID",
+      "numero": "Nº da Pasta",
+      "numeroJaExiste": "O número de pasta informado já está sendo utilizado."
+    }
+  }
+}

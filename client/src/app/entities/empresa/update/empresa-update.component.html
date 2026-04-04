@@ -1,0 +1,139 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-empresa-heading" data-cy="EmpresaCreateUpdateHeading" jhiTranslate="despachoControlApp.empresa.home.createOrEditLabel">
+        Criar ou editar Empresa
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="despachoControlApp.empresa.id">Id</label>
+            <input type="text" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let razaoSocialRef = editForm.get('razaoSocial')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_razaoSocial" jhiTranslate="despachoControlApp.empresa.razaoSocial">Razao Social</label>
+          <input
+            type="text"
+            class="form-control"
+            name="razaoSocial"
+            id="field_razaoSocial"
+            data-cy="razaoSocial"
+            formControlName="razaoSocial"
+          />
+          @if (razaoSocialRef.invalid && (razaoSocialRef.dirty || razaoSocialRef.touched)) {
+            <div>
+              @if (editForm.get('razaoSocial')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let nomeFantasiaRef = editForm.get('nomeFantasia')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nomeFantasia" jhiTranslate="despachoControlApp.empresa.nomeFantasia">Nome Fantasia</label>
+          <input
+            type="text"
+            class="form-control"
+            name="nomeFantasia"
+            id="field_nomeFantasia"
+            data-cy="nomeFantasia"
+            formControlName="nomeFantasia"
+          />
+          @if (nomeFantasiaRef.invalid && (nomeFantasiaRef.dirty || nomeFantasiaRef.touched)) {
+            <div>
+              @if (editForm.get('nomeFantasia')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let cnpjRef = editForm.get('cnpj')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_cnpj" jhiTranslate="despachoControlApp.empresa.cnpj">Cnpj</label>
+          <input type="text" class="form-control" name="cnpj" id="field_cnpj" data-cy="cnpj" formControlName="cnpj" />
+          @if (cnpjRef.invalid && (cnpjRef.dirty || cnpjRef.touched)) {
+            <div>
+              @if (editForm.get('cnpj')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ie" jhiTranslate="despachoControlApp.empresa.ie">Ie</label>
+          <input type="text" class="form-control" name="ie" id="field_ie" data-cy="ie" formControlName="ie" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_im" jhiTranslate="despachoControlApp.empresa.im">Im</label>
+          <input type="text" class="form-control" name="im" id="field_im" data-cy="im" formControlName="im" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cnae" jhiTranslate="despachoControlApp.empresa.cnae">Cnae</label>
+          <input type="text" class="form-control" name="cnae" id="field_cnae" data-cy="cnae" formControlName="cnae" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_porte" jhiTranslate="despachoControlApp.empresa.porte">Porte</label>
+          <input type="text" class="form-control" name="porte" id="field_porte" data-cy="porte" formControlName="porte" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_categoria" jhiTranslate="despachoControlApp.empresa.categoria">Categoria</label>
+          <input type="text" class="form-control" name="categoria" id="field_categoria" data-cy="categoria" formControlName="categoria" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="despachoControlApp.empresa.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'despachoControlApp.StatusEmpresa.null' | translate }}</option>
+            @for (statusEmpresa of statusEmpresaValues; track $index) {
+              <option [value]="statusEmpresa">{{ 'despachoControlApp.StatusEmpresa.' + statusEmpresa | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_createdAt" jhiTranslate="despachoControlApp.empresa.createdAt">Created At</label>
+          <div class="d-flex">
+            <input
+              id="field_createdAt"
+              data-cy="createdAt"
+              type="datetime-local"
+              class="form-control"
+              name="createdAt"
+              formControlName="createdAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

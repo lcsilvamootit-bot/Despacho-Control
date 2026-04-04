@@ -1,0 +1,28 @@
+@if (empresaProduto) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(empresaProduto.id!)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="empresaProdutoDeleteDialogHeading" jhiTranslate="entity.delete.title">Confirme a exclusão</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-empresaProduto-heading"
+        jhiTranslate="despachoControlApp.empresaProduto.delete.question"
+        [translateValues]="{ id: empresaProduto.id }"
+      >
+        Tem certeza de que deseja excluir Empresa Produto {{ empresaProduto.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="cancel()">
+        <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-empresaProduto" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times"></fa-icon>&nbsp;<span jhiTranslate="entity.action.delete">Excluir</span>
+      </button>
+    </div>
+  </form>
+}

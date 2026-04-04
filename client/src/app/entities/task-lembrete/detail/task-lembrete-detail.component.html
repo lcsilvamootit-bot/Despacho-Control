@@ -1,0 +1,95 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (taskState(); as t) {
+      <div>
+        <h2 data-cy="taskLembreteDetailsHeading">
+          Lembrete
+          @if (t.isCritical) {
+            <span class="badge bg-danger ms-2">Crítico</span>
+          }
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+        <jhi-alert />
+
+        <dl class="row jh-entity-details">
+          <dt class="col-sm-4">De</dt>
+          <dd class="col-sm-8">{{ t.createdBy?.login ?? '—' }}</dd>
+
+          <dt class="col-sm-4">Para</dt>
+          <dd class="col-sm-8">{{ t.assignedTo?.login ?? '—' }}</dd>
+
+          <dt class="col-sm-4">Título</dt>
+          <dd class="col-sm-8">{{ t.titulo }}</dd>
+
+          <dt class="col-sm-4">Descrição</dt>
+          <dd class="col-sm-8" style="white-space: pre-wrap">{{ t.descricao }}</dd>
+
+          <dt class="col-sm-4">Prazo</dt>
+          <dd class="col-sm-8">{{ t.dueDate | formatMediumDatetime }}</dd>
+
+          <dt class="col-sm-4">Status</dt>
+          <dd class="col-sm-8">
+            <span class="badge" [class.bg-warning]="t.status === 'PENDENTE'" [class.bg-success]="t.status === 'CONCLUIDO'">
+              {{ t.status }}
+            </span>
+          </dd>
+
+          @if (t.reply) {
+            <dt class="col-sm-4">Resposta</dt>
+            <dd class="col-sm-8">
+              <span style="white-space: pre-wrap">{{ t.reply }}</span>
+              @if (t.repliedAt) {
+                <br /><small class="text-muted">{{ t.repliedAt | formatMediumDatetime }}</small>
+              }
+            </dd>
+          }
+        </dl>
+
+        <!-- Ações do destinatário -->
+        @if (isAssignee()) {
+          <div class="card mt-4">
+            <div class="card-header">Sua resposta</div>
+            <div class="card-body">
+              @if (t.status !== 'CONCLUIDO') {
+                <div class="mb-3">
+                  <textarea
+                    class="form-control"
+                    rows="4"
+                    placeholder="Digite sua resposta..."
+                    [(ngModel)]="replyText"
+                    name="replyText"
+                  ></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-primary" [disabled]="isSaving || !replyText.trim()" (click)="submitReply()">
+                    <fa-icon icon="save"></fa-icon>&nbsp;Enviar resposta
+                  </button>
+                  <button type="button" class="btn btn-success" [disabled]="isSaving" (click)="markAsDone()">
+                    <fa-icon icon="check"></fa-icon>&nbsp;Marcar como Concluído
+                  </button>
+                </div>
+              } @else {
+                <p class="text-success mb-0">
+                  <fa-icon icon="check-circle"></fa-icon>&nbsp;Este lembrete foi concluído.
+                </p>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+            <fa-icon icon="arrow-left"></fa-icon>&nbsp;Voltar
+          </button>
+
+          <a [routerLink]="['/task-lembrete', t.id, 'edit']" class="btn btn-primary">
+            <fa-icon icon="pencil-alt"></fa-icon>&nbsp;Editar
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

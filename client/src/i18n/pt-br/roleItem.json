@@ -1,0 +1,27 @@
+{
+  "despachoControlApp": {
+    "roleItem": {
+      "home": {
+        "title": "Permissões (Roles)",
+        "refreshListLabel": "Atualizar lista",
+        "createLabel": "Criar nova Permissão",
+        "createOrEditLabel": "Criar ou editar Permissão",
+        "notFound": "Nenhuma Permissão encontrada",
+        "search": "Pesquisar Permissão"
+      },
+      "created": "Uma nova Permissão foi criada com o identificador {{ param }}",
+      "updated": "Uma Permissão foi atualizada com o identificador {{ param }}",
+      "deleted": "Uma Permissão foi excluída com o identificador {{ param }}",
+      "delete": {
+        "question": "Tem certeza de que deseja excluir a Permissão {{ id }}?"
+      },
+      "detail": {
+        "title": "Detalhes da Permissão"
+      },
+      "id": "Código",
+      "actionKey": "Chave da Ação",
+      "label": "Rótulo/Descrição",
+      "roleGroup": "Grupo de Permissões"
+    }
+  }
+}

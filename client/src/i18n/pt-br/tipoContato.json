@@ -1,0 +1,11 @@
+{
+  "despachoControlApp": {
+    "TipoContato": {
+      "null": "",
+      "NF": "NF",
+      "COBRANCA": "COBRANCA",
+      "MAPAS": "MAPAS",
+      "GERAL": "GERAL"
+    }
+  }
+}

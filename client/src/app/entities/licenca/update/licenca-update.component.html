@@ -1,0 +1,261 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-licenca-heading" data-cy="LicencaCreateUpdateHeading" jhiTranslate="despachoControlApp.licenca.home.createOrEditLabel">
+        Criar ou editar Licenca
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="despachoControlApp.licenca.id">Id</label>
+            <input type="text" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let orgaoRef = editForm.get('orgao')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_orgao" jhiTranslate="despachoControlApp.licenca.orgao">Orgao</label>
+          <select class="form-control" name="orgao" formControlName="orgao" id="field_orgao" data-cy="orgao">
+            <option [ngValue]="null">{{ 'despachoControlApp.OrgaoEmissor.null' | translate }}</option>
+            @for (orgaoEmissor of orgaoEmissorValues; track $index) {
+              <option [value]="orgaoEmissor">{{ 'despachoControlApp.OrgaoEmissor.' + orgaoEmissor | translate }}</option>
+            }
+          </select>
+          @if (orgaoRef.invalid && (orgaoRef.dirty || orgaoRef.touched)) {
+            <div>
+              @if (editForm.get('orgao')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let servicoRef = editForm.get('servico')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_servico" jhiTranslate="despachoControlApp.licenca.servico">Servico</label>
+          <input type="text" class="form-control" name="servico" id="field_servico" data-cy="servico" formControlName="servico" />
+          @if (servicoRef.invalid && (servicoRef.dirty || servicoRef.touched)) {
+            <div>
+              @if (editForm.get('servico')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let operacaoRef = editForm.get('operacao')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_operacao" jhiTranslate="despachoControlApp.licenca.operacao">Operacao</label>
+          <select class="form-control" name="operacao" formControlName="operacao" id="field_operacao" data-cy="operacao">
+            <option [ngValue]="null">{{ 'despachoControlApp.TipoOperacao.null' | translate }}</option>
+            @for (tipoOperacao of tipoOperacaoValues; track $index) {
+              <option [value]="tipoOperacao">{{ 'despachoControlApp.TipoOperacao.' + tipoOperacao | translate }}</option>
+            }
+          </select>
+          @if (operacaoRef.invalid && (operacaoRef.dirty || operacaoRef.touched)) {
+            <div>
+              @if (editForm.get('operacao')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_motivosAlteracao" jhiTranslate="despachoControlApp.licenca.motivosAlteracao"
+            >Motivos Alteracao</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="motivosAlteracao"
+            id="field_motivosAlteracao"
+            data-cy="motivosAlteracao"
+            formControlName="motivosAlteracao"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numeroLicenca" jhiTranslate="despachoControlApp.licenca.numeroLicenca">Numero Licenca</label>
+          <input
+            type="text"
+            class="form-control"
+            name="numeroLicenca"
+            id="field_numeroLicenca"
+            data-cy="numeroLicenca"
+            formControlName="numeroLicenca"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numeroProtocolo" jhiTranslate="despachoControlApp.licenca.numeroProtocolo"
+            >Numero Protocolo</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="numeroProtocolo"
+            id="field_numeroProtocolo"
+            data-cy="numeroProtocolo"
+            formControlName="numeroProtocolo"
+          />
+        </div>
+
+        @let statusRef = editForm.get('status')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="despachoControlApp.licenca.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'despachoControlApp.StatusLicenca.null' | translate }}</option>
+            @for (statusLicenca of statusLicencaValues; track $index) {
+              <option [value]="statusLicenca">{{ 'despachoControlApp.StatusLicenca.' + statusLicenca | translate }}</option>
+            }
+          </select>
+          @if (statusRef.invalid && (statusRef.dirty || statusRef.touched)) {
+            <div>
+              @if (editForm.get('status')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">O campo é obrigatório.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataEmissao" jhiTranslate="despachoControlApp.licenca.dataEmissao">Data Emissao</label>
+          <div class="input-group">
+            <input
+              id="field_dataEmissao"
+              data-cy="dataEmissao"
+              type="text"
+              class="form-control"
+              name="dataEmissao"
+              ngbDatepicker
+              #dataEmissaoDp="ngbDatepicker"
+              formControlName="dataEmissao"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dataEmissaoDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataVencimento" jhiTranslate="despachoControlApp.licenca.dataVencimento"
+            >Data Vencimento</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dataVencimento"
+              data-cy="dataVencimento"
+              type="text"
+              class="form-control"
+              name="dataVencimento"
+              ngbDatepicker
+              #dataVencimentoDp="ngbDatepicker"
+              formControlName="dataVencimento"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dataVencimentoDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataLimiteRetorno" jhiTranslate="despachoControlApp.licenca.dataLimiteRetorno"
+            >Data Limite Retorno</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dataLimiteRetorno"
+              data-cy="dataLimiteRetorno"
+              type="text"
+              class="form-control"
+              name="dataLimiteRetorno"
+              ngbDatepicker
+              #dataLimiteRetornoDp="ngbDatepicker"
+              formControlName="dataLimiteRetorno"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dataLimiteRetornoDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_valorTaxa" jhiTranslate="despachoControlApp.licenca.valorTaxa">Valor Taxa</label>
+          <input type="number" class="form-control" name="valorTaxa" id="field_valorTaxa" data-cy="valorTaxa" formControlName="valorTaxa" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_apostilamento" jhiTranslate="despachoControlApp.licenca.apostilamento">Apostilamento</label>
+          <textarea
+            class="form-control"
+            name="apostilamento"
+            id="field_apostilamento"
+            data-cy="apostilamento"
+            formControlName="apostilamento"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_informacoesUteis" jhiTranslate="despachoControlApp.licenca.informacoesUteis"
+            >Informacoes Uteis</label
+          >
+          <textarea
+            class="form-control"
+            name="informacoesUteis"
+            id="field_informacoesUteis"
+            data-cy="informacoesUteis"
+            formControlName="informacoesUteis"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_observacoes" jhiTranslate="despachoControlApp.licenca.observacoes">Observacoes</label>
+          <textarea
+            class="form-control"
+            name="observacoes"
+            id="field_observacoes"
+            data-cy="observacoes"
+            formControlName="observacoes"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_empresa" jhiTranslate="despachoControlApp.licenca.empresa">Empresa</label>
+          <select
+            class="form-control"
+            id="field_empresa"
+            data-cy="empresa"
+            name="empresa"
+            formControlName="empresa"
+            [compareWith]="compareEmpresa"
+          >
+            <option [ngValue]="null"></option>
+            @for (empresaOption of empresasSharedCollection; track $index) {
+              <option [ngValue]="empresaOption">{{ empresaOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Salvar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

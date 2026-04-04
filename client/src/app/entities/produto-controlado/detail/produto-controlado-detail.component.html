@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (produtoControlado(); as produtoControladoRef) {
+      <div>
+        <h2 data-cy="produtoControladoDetailsHeading">
+          <span jhiTranslate="despachoControlApp.produtoControlado.detail.title">Produto Controlado</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="despachoControlApp.produtoControlado.id">Id</span></dt>
+          <dd>
+            <span>{{ produtoControladoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.produtoControlado.ncm">Ncm</span></dt>
+          <dd>
+            <span>{{ produtoControladoRef.ncm }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.produtoControlado.nomeQuimico">Nome Quimico</span></dt>
+          <dd>
+            <span>{{ produtoControladoRef.nomeQuimico }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.produtoControlado.onuCode">Onu Code</span></dt>
+          <dd>
+            <span>{{ produtoControladoRef.onuCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="despachoControlApp.produtoControlado.grauPericulosidade">Grau Periculosidade</span></dt>
+          <dd>
+            <span>{{ produtoControladoRef.grauPericulosidade }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Voltar</span>
+        </button>
+
+        <button type="button" [routerLink]="['/produto-controlado', produtoControladoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
